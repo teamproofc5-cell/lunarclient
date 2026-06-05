@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin - LUNAR CLIENT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="admin-page">
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="../" aria-label="Back to LUNAR CLIENT">
+          <span class="brand-mark">LC</span>
+          <span>LUNAR CLIENT</span>
+        </a>
+        <nav class="nav" aria-label="Admin navigation">
+          <a href="../">Public Site</a>
+          <a href="#admin">Manage APKs</a>
+        </nav>
+        <button class="ghost-btn" id="themeToggle" type="button" aria-label="Toggle theme">
+          <span data-icon="moon"></span>
+        </button>
+      </header>
+
+      <main>
+        <section class="admin-hero">
+          <span class="eyebrow">
+            <span data-icon="settings"></span>
+            Admin Panel
+          </span>
+          <h1>Manage LUNAR CLIENT listings.</h1>
+          <p>Add new APKs, update MediaFire links, edit app info, feature listings, remove old APKs, and backup the catalog.</p>
+        </section>
+
+        <section class="admin-panel" id="admin">
+          <div class="section-heading">
+            <div>
+              <span class="kicker">Catalog Control</span>
+              <h2>Add, edit, delete, and backup APK listings.</h2>
+            </div>
+            <div class="admin-actions">
+              <button class="secondary-btn compact" id="exportBtn" type="button">
+                <span data-icon="export"></span>
+                Export
+              </button>
+              <label class="secondary-btn compact file-btn">
+                <span data-icon="import"></span>
+                Import
+                <input id="importInput" type="file" accept="application/json" />
+              </label>
+            </div>
+          </div>
+
+          <div class="admin-layout">
+            <form class="apk-form" id="apkForm">
+              <input type="hidden" id="apkId" />
+              <div class="form-grid">
+                <label>
+                  App Name
+                  <input id="name" required placeholder="Shadow Racer MOD" />
+                </label>
+                <label>
+                  Category
+                  <input id="category" required placeholder="Games" />
+                </label>
+                <label>
+                  Version
+                  <input id="version" required placeholder="v2.8.1" />
+                </label>
+                <label>
+                  Size
+                  <input id="size" required placeholder="148 MB" />
+                </label>
+                <label>
+                  Rating
+                  <input id="rating" required type="number" min="1" max="5" step="0.1" placeholder="4.7" />
+                </label>
+                <label>
+                  Downloads
+                  <input id="downloads" required placeholder="240K" />
+                </label>
+                <label class="wide">
+                  MediaFire Download Link
+                  <input id="downloadUrl" required type="url" placeholder="https://www.mediafire.com/file/..." />
+                </label>
+                <label class="wide">
+                  Icon URL or Initials
+                  <input id="icon" placeholder="https://example.com/icon.png or SR" />
+                </label>
+                <label class="wide">
+                  Upload Logo/Icon
+                  <input id="iconFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+                </label>
+                <label class="wide">
+                  Tags
+                  <input id="tags" placeholder="offline, unlocked, no ads" />
+                </label>
+                <label class="wide">
+                  Description
+                  <textarea id="description" required rows="4" placeholder="Short useful description for users."></textarea>
+                </label>
+                <label class="wide">
+                  What's New
+                  <textarea id="whatsNew" rows="3" placeholder="Bug fixes, updated assets, new features."></textarea>
+                </label>
+                <label class="check-row">
+                  <input id="featured" type="checkbox" />
+                  Featured listing
+                </label>
+              </div>
+              <div class="form-actions">
+                <button class="primary-btn" type="submit">
+                  <span data-icon="save"></span>
+                  Save APK
+                </button>
+                <button class="secondary-btn" id="resetFormBtn" type="button">
+                  <span data-icon="plus"></span>
+                  New APK
+                </button>
+              </div>
+            </form>
+
+            <div class="admin-list">
+              <div class="list-head">
+                <strong>Existing APKs</strong>
+                <span id="adminCount">0 total</span>
+              </div>
+              <div id="adminList"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="../app.js"></script>
+  </body>
+</html>
